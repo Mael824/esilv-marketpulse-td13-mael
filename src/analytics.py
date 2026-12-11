@@ -48,10 +48,13 @@ def calculate_base_100(prices):
     return result
 
 
-def calculate_daily_returns(prices):
+def calculate_daily_returns(prices, as_percent):
     returns = []
 
     for i in range(1, len(prices)):
-        returns.append((prices[i]["close"] / prices[i - 1]["close"] - 1) * 100)
+        daily_return = prices[i]["close"] / prices[i - 1]["close"] - 1
+        if as_percent:
+            daily_return *= 100
+        returns.append(daily_return)
 
     return returns

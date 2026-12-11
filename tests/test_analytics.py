@@ -28,7 +28,7 @@ def test_calculate_base_100_single_row():
 
 def test_calculate_daily_returns_known_values():
     prices = [{"close": 100.0}, {"close": 110.0}, {"close": 99.0}]
-    assert calculate_daily_returns(prices) == pytest.approx([10.0, -10.0])
+    assert calculate_daily_returns(prices, as_percent=True) == pytest.approx([10.0, -10.0])
 
 
 def test_calculate_period_return_empty_list():
