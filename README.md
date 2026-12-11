@@ -439,3 +439,11 @@ The common CORE does not require Docker, GitHub Actions, Kubernetes, advanced CI
 **School:** ESILV - A4
 
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## CI
+
+- `ci.yml`: on every pull request, `lint` (ruff) then `test` (pytest).
+- `release.yml`: on every merge into `main`, runs the CI again, computes the next SemVer
+  version with `scripts/next_version.sh` and pushes an annotated tag.
+- PR titles follow Conventional Commits: `feat:` → MINOR, `fix:` → PATCH, `feat!:` → MAJOR,
+  `docs:`/`test:`/`ci:`/`chore:` → no tag.
